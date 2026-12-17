@@ -106,6 +106,8 @@ def main():
     for held in world.FAMILIES:
         train_fams = [f for f in world.FAMILIES if f != held]
         model = fit(pool(train_fams, SCALES, a.n_train, TRAIN_SEED), 'LOFO held out ' + held)
+        model.meta['held_out_family'] = held                 # kept so scripts/eval_value_policy.py can test honestly
+        model.save(os.path.join(os.path.dirname(os.path.abspath(a.report)), 'lofo', 'held_%s.json' % held))
         res = score_grid(model, {k: v for k, v in test_worlds.items() if k[0] == held})
         for k, per_tau in res.items():
             held_all.append((k, per_tau))

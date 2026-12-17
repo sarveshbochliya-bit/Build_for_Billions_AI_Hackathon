@@ -219,7 +219,7 @@ def _repays_up_to(rng, profile, history, request, family, scale):
     return max(0, _floor500(r * scale))
 
 
-def _accepts_from(rng, archetype, request, last_amount):
+def _accepts_from(rng, archetype, request, last_amount, accept_scale=1.0):
     ratio = request['amount'] / float(last_amount)
     if ratio <= 1.5:                                  # asked for little: wants nearly all of it (sample S03-005)
         phi = rng.uniform(0.75, 1.0)
@@ -227,11 +227,12 @@ def _accepts_from(rng, archetype, request, last_amount):
         phi = 0.1 + 0.9 * rng.betavariate(1.8, 3.0)
     else:
         phi = 0.1 + 0.9 * rng.betavariate(2.0, 2.2)
+    phi = min(1.0, max(0.05, phi * accept_scale))     # accept_scale > 1: borrowers demand more of what they asked for
     return int(min(request['amount'], max(500, _ceil500(phi * request['amount']))))
 
 
 # ------------------------------------------------------------------------------------------------ public API
-def generate_case(rng, archetype, family, scale=1.0):
+def generate_case(rng, archetype, family, scale=1.0, accept_scale=1.0):
     """One synthetic borrower. Returns (case, meta); case follows the official schema (with truth), meta holds
     the archetype/family labels, which are never written into the submission file."""
     tier, income = _draw_income(rng, archetype == 'low_income')
@@ -240,12 +241,12 @@ def generate_case(rng, archetype, family, scale=1.0):
     last_amount = closed_loans(history)[-1]['amount']
     request = _build_request(rng, archetype, profile['declared_income'], last_amount)
     truth = {'repays_up_to': _repays_up_to(rng, profile, history, request, family, scale),
-             'accepts_from': _accepts_from(rng, archetype, request, last_amount)}
+             'accepts_from': _accepts_from(rng, archetype, request, last_amount, accept_scale)}
     case = {'case_id': 'X', 'profile': profile, 'history': history, 'request': request, 'truth': truth}
-    return case, {'archetype': archetype, 'family': family, 'scale': scale}
+    return case, {'archetype': archetype, 'family': family, 'scale': scale, 'accept_scale': accept_scale}
 
 
-def generate_population(n, family, scale=1.0, seed=0, weights=None):
+def generate_population(n, family, scale=1.0, seed=0, weights=None, accept_scale=1.0):
     """n borrowers drawn with the population archetype mix, for policy evaluation at scale."""
     weights = weights or POP_WEIGHTS
     rng = random.Random(seed)
@@ -253,7 +254,7 @@ def generate_population(n, family, scale=1.0, seed=0, weights=None):
     w = [weights[a] for a in names]
     cases = []
     for i in range(n):
-        case, _ = generate_case(rng, _wchoice(rng, names, w), family, scale)
+        case, _ = generate_case(rng, _wchoice(rng, names, w), family, scale, accept_scale)
         case['case_id'] = 'POP-%05d' % (i + 1)
         cases.append(case)
     return cases

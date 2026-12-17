@@ -1,7 +1,7 @@
 """Loan decision policies. A policy maps a case (WITHOUT truth) to a Decision.
 
 Decision.code is a short reason code; Decision.facts carries the numbers behind it. The explanation module
-(Phase 8) turns code + facts into English and Hindi, so the text always matches the real decision.
+(engine/explain.py) turns code + facts into English and Hindi, so the text always matches the real decision.
 """
 import math
 from collections import namedtuple
@@ -11,8 +11,26 @@ from engine import features
 Decision = namedtuple('Decision', ['offer', 'tenure', 'code', 'facts'])
 
 
-def _floor500(x):
+def floor500(x):
     return int(math.floor(x / 500.0)) * 500
+
+
+def build_decision(case, f, offer, extra_facts=None, emi_share=0.40, max_tenure=12):
+    """Shared last step: given the chosen offer amount (0 = decline), set tenure, reason code and facts."""
+    req = case['request']['amount']
+    req_tenure = case['request']['tenure_months']
+    facts = {'request': req, 'request_tenure': req_tenure, 'last_late': f['last_late'], 'max_late': f['max_late'],
+             'has_active': f['has_active'], 'has_written_off': f['has_written_off'], 'income': f['income']}
+    facts.update(extra_facts or {})
+    if offer <= 0:
+        code = ('DECLINE_ACTIVE' if f['has_active'] else 'DECLINE_WRITTEN_OFF' if f['has_written_off']
+                else 'DECLINE_LOW_CAPACITY')
+        return Decision(0, req_tenure, code, facts)
+    tenure = req_tenure                                   # lengthen only if the monthly instalment looks too heavy
+    if f['income'] > 0 and offer / float(tenure) > emi_share * f['income']:
+        tenure = min(max_tenure, max(tenure, int(math.ceil(offer / (emi_share * f['income'])))))
+    code = 'FULL' if offer >= req else 'REDUCED'
+    return Decision(offer, tenure, code, facts)
 
 
 def ladder(case):
@@ -32,28 +50,10 @@ def make_risk_based(model, tau=0.07, min_offer=1000, emi_share=0.40, max_tenure=
     """
     def risk_based(case):
         f = features.summarize(case)
-        x = features.vector(f)
-        cap = model.at(x, tau)
+        cap = model.at(features.vector(f), tau)
         req = case['request']['amount']
-        req_tenure = case['request']['tenure_months']
-
-        if cap >= req:
-            offer = req                                   # keep the exact requested amount, whatever its rounding
-        else:
-            offer = _floor500(cap)
+        offer = req if cap >= req else floor500(cap)      # keep the exact requested amount, whatever its rounding
         if offer < min_offer:
             offer = 0
-
-        facts = {'capacity': cap, 'tau': tau, 'request': req, 'last_late': f['last_late'], 'max_late': f['max_late'],
-                 'has_active': f['has_active'], 'has_written_off': f['has_written_off'], 'income': f['income']}
-        if offer == 0:
-            code = ('DECLINE_ACTIVE' if f['has_active'] else 'DECLINE_WRITTEN_OFF' if f['has_written_off']
-                    else 'DECLINE_LOW_CAPACITY')
-            return Decision(0, req_tenure, code, facts)
-
-        tenure = req_tenure                               # lengthen only if the monthly instalment looks too heavy
-        if f['income'] > 0 and offer / float(tenure) > emi_share * f['income']:
-            tenure = min(max_tenure, max(tenure, int(math.ceil(offer / (emi_share * f['income'])))))
-        code = 'FULL' if offer >= req else 'REDUCED'
-        return Decision(offer, tenure, code, facts)
+        return build_decision(case, f, offer, {'capacity': cap, 'tau': tau}, emi_share, max_tenure)
     return risk_based

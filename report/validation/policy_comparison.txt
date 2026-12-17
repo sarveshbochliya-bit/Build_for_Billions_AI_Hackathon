@@ -1,0 +1,200 @@
+income_capacity  scale 0.7 accept_scale 0.80
+   decline_all            score  93.3 | capped  94.1 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  93.6 | capped  94.3 | profit/case    10.8 | accept 0.28 | default 0.069 | loss_rate 0.039 | decline 0.09 | leave 0.63
+   C kit                  score  93.4 | capped  94.2 | profit/case     4.6 | accept 0.29 | default 0.078 | loss_rate 0.043 | decline 0.26 | leave 0.45
+   C kit, no loss limit   score  93.4 | capped  94.2 | profit/case     4.6 | accept 0.29 | default 0.078 | loss_rate 0.043 | decline 0.26 | leave 0.45
+   C easy                 score  94.0 | capped  94.7 | profit/case    25.9 | accept 0.24 | default 0.051 | loss_rate 0.025 | decline 0.26 | leave 0.50
+   C picky                score  92.6 | capped  93.3 | profit/case   -29.5 | accept 0.32 | default 0.120 | loss_rate 0.061 | decline 0.26 | leave 0.42
+income_capacity  scale 0.7 accept_scale 1.00
+   decline_all            score  93.7 | capped  94.5 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  93.7 | capped  94.5 | profit/case    -0.5 | accept 0.15 | default 0.081 | loss_rate 0.046 | decline 0.09 | leave 0.75
+   C kit                  score  93.7 | capped  94.5 | profit/case    -1.8 | accept 0.16 | default 0.086 | loss_rate 0.048 | decline 0.26 | leave 0.59
+   C kit, no loss limit   score  93.7 | capped  94.5 | profit/case    -1.8 | accept 0.16 | default 0.086 | loss_rate 0.048 | decline 0.26 | leave 0.59
+   C easy                 score  94.1 | capped  94.9 | profit/case    11.9 | accept 0.13 | default 0.059 | loss_rate 0.028 | decline 0.26 | leave 0.62
+   C picky                score  93.5 | capped  94.3 | profit/case    -8.1 | accept 0.19 | default 0.098 | loss_rate 0.053 | decline 0.26 | leave 0.55
+income_capacity  scale 0.7 accept_scale 1.25
+   decline_all            score  93.7 | capped  94.8 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  93.6 | capped  94.7 | profit/case    -3.2 | accept 0.09 | default 0.098 | loss_rate 0.052 | decline 0.10 | leave 0.82
+   C kit                  score  93.6 | capped  94.7 | profit/case    -3.2 | accept 0.09 | default 0.104 | loss_rate 0.051 | decline 0.26 | leave 0.65
+   C kit, no loss limit   score  93.6 | capped  94.7 | profit/case    -3.2 | accept 0.09 | default 0.104 | loss_rate 0.051 | decline 0.26 | leave 0.65
+   C easy                 score  93.7 | capped  94.8 | profit/case     0.3 | accept 0.08 | default 0.084 | loss_rate 0.045 | decline 0.26 | leave 0.66
+   C picky                score  92.7 | capped  93.7 | profit/case   -28.4 | accept 0.13 | default 0.167 | loss_rate 0.082 | decline 0.26 | leave 0.61
+income_capacity  scale 1.0 accept_scale 0.80
+   decline_all            score  84.8 | capped  87.2 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  87.4 | capped  89.8 | profit/case    74.2 | accept 0.29 | default 0.003 | loss_rate 0.001 | decline 0.09 | leave 0.62
+   C kit                  score  87.3 | capped  89.7 | profit/case    72.4 | accept 0.30 | default 0.007 | loss_rate 0.002 | decline 0.26 | leave 0.45
+   C kit, no loss limit   score  87.3 | capped  89.7 | profit/case    72.4 | accept 0.30 | default 0.007 | loss_rate 0.002 | decline 0.26 | leave 0.45
+   C easy                 score  86.9 | capped  89.3 | profit/case    59.9 | accept 0.25 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.49
+   C picky                score  87.4 | capped  89.8 | profit/case    74.9 | accept 0.32 | default 0.014 | loss_rate 0.005 | decline 0.26 | leave 0.43
+income_capacity  scale 1.0 accept_scale 1.00
+   decline_all            score  83.6 | capped  86.5 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  85.2 | capped  88.2 | profit/case    40.8 | accept 0.16 | default 0.003 | loss_rate 0.001 | decline 0.08 | leave 0.76
+   C kit                  score  85.2 | capped  88.1 | profit/case    40.4 | accept 0.16 | default 0.003 | loss_rate 0.001 | decline 0.25 | leave 0.59
+   C kit, no loss limit   score  85.2 | capped  88.1 | profit/case    40.4 | accept 0.16 | default 0.003 | loss_rate 0.001 | decline 0.25 | leave 0.59
+   C easy                 score  84.9 | capped  87.8 | profit/case    32.4 | accept 0.14 | default 0.004 | loss_rate 0.001 | decline 0.25 | leave 0.62
+   C picky                score  85.4 | capped  88.3 | profit/case    44.7 | accept 0.19 | default 0.013 | loss_rate 0.006 | decline 0.25 | leave 0.56
+income_capacity  scale 1.0 accept_scale 1.25
+   decline_all            score  81.2 | capped  84.8 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  82.4 | capped  86.0 | profit/case    22.3 | accept 0.09 | default 0.006 | loss_rate 0.002 | decline 0.09 | leave 0.82
+   C kit                  score  82.4 | capped  86.0 | profit/case    22.4 | accept 0.09 | default 0.005 | loss_rate 0.002 | decline 0.26 | leave 0.65
+   C kit, no loss limit   score  82.4 | capped  86.0 | profit/case    22.4 | accept 0.09 | default 0.005 | loss_rate 0.002 | decline 0.26 | leave 0.65
+   C easy                 score  82.1 | capped  85.7 | profit/case    17.3 | accept 0.08 | default 0.007 | loss_rate 0.003 | decline 0.26 | leave 0.66
+   C picky                score  82.7 | capped  86.3 | profit/case    27.2 | accept 0.12 | default 0.012 | loss_rate 0.008 | decline 0.26 | leave 0.61
+income_capacity  scale 1.3 accept_scale 0.80
+   decline_all            score  68.7 | capped  74.5 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  72.4 | capped  78.6 | profit/case    77.7 | accept 0.29 | default 0.000 | loss_rate 0.000 | decline 0.08 | leave 0.63
+   C kit                  score  72.4 | capped  78.6 | profit/case    77.9 | accept 0.29 | default 0.000 | loss_rate 0.000 | decline 0.25 | leave 0.46
+   C kit, no loss limit   score  72.4 | capped  78.6 | profit/case    77.9 | accept 0.29 | default 0.000 | loss_rate 0.000 | decline 0.25 | leave 0.46
+   C easy                 score  71.6 | capped  77.6 | profit/case    60.1 | accept 0.24 | default 0.000 | loss_rate 0.000 | decline 0.25 | leave 0.51
+   C picky                score  72.9 | capped  79.1 | profit/case    87.8 | accept 0.32 | default 0.000 | loss_rate 0.000 | decline 0.25 | leave 0.44
+income_capacity  scale 1.3 accept_scale 1.00
+   decline_all            score  62.4 | capped  69.3 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  64.9 | capped  72.0 | profit/case    40.0 | accept 0.15 | default 0.000 | loss_rate 0.000 | decline 0.09 | leave 0.76
+   C kit                  score  65.0 | capped  72.1 | profit/case    40.6 | accept 0.16 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.58
+   C kit, no loss limit   score  65.0 | capped  72.1 | profit/case    40.6 | accept 0.16 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.58
+   C easy                 score  64.4 | capped  71.4 | profit/case    31.2 | accept 0.12 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.62
+   C picky                score  65.5 | capped  72.7 | profit/case    49.6 | accept 0.18 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.56
+income_capacity  scale 1.3 accept_scale 1.25
+   decline_all            score  62.7 | capped  69.4 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  64.2 | capped  71.1 | profit/case    22.1 | accept 0.08 | default 0.000 | loss_rate 0.000 | decline 0.09 | leave 0.83
+   C kit                  score  64.2 | capped  71.1 | profit/case    22.6 | accept 0.09 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.65
+   C kit, no loss limit   score  64.2 | capped  71.1 | profit/case    22.6 | accept 0.09 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.65
+   C easy                 score  63.9 | capped  70.7 | profit/case    17.6 | accept 0.07 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.67
+   C picky                score  64.8 | capped  71.7 | profit/case    30.9 | accept 0.12 | default 0.000 | loss_rate 0.000 | decline 0.26 | leave 0.63
+history_trust    scale 0.7 accept_scale 0.80
+   decline_all            score  88.0 | capped  89.1 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  88.9 | capped  90.0 | profit/case    28.2 | accept 0.26 | default 0.052 | loss_rate 0.027 | decline 0.10 | leave 0.63
+   C kit                  score  88.6 | capped  89.6 | profit/case    17.3 | accept 0.27 | default 0.066 | loss_rate 0.034 | decline 0.28 | leave 0.45
+   C kit, no loss limit   score  88.6 | capped  89.6 | profit/case    17.3 | accept 0.27 | default 0.066 | loss_rate 0.034 | decline 0.28 | leave 0.45
+   C easy                 score  88.8 | capped  89.9 | profit/case    24.7 | accept 0.24 | default 0.052 | loss_rate 0.026 | decline 0.28 | leave 0.48
+   C picky                score  88.4 | capped  89.5 | profit/case    11.8 | accept 0.28 | default 0.074 | loss_rate 0.038 | decline 0.28 | leave 0.44
+history_trust    scale 0.7 accept_scale 1.00
+   decline_all            score  87.5 | capped  88.8 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  87.4 | capped  88.6 | profit/case    -3.7 | accept 0.16 | default 0.089 | loss_rate 0.049 | decline 0.10 | leave 0.74
+   C kit                  score  87.1 | capped  88.3 | profit/case   -11.2 | accept 0.17 | default 0.104 | loss_rate 0.058 | decline 0.27 | leave 0.56
+   C kit, no loss limit   score  87.1 | capped  88.3 | profit/case   -11.2 | accept 0.17 | default 0.104 | loss_rate 0.058 | decline 0.27 | leave 0.56
+   C easy                 score  87.1 | capped  88.3 | profit/case   -10.9 | accept 0.15 | default 0.106 | loss_rate 0.059 | decline 0.27 | leave 0.58
+   C picky                score  86.2 | capped  87.4 | profit/case   -35.8 | accept 0.18 | default 0.135 | loss_rate 0.080 | decline 0.27 | leave 0.55
+history_trust    scale 0.7 accept_scale 1.25
+   decline_all            score  87.3 | capped  88.8 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  87.3 | capped  88.7 | profit/case    -1.4 | accept 0.09 | default 0.099 | loss_rate 0.048 | decline 0.09 | leave 0.82
+   C kit                  score  87.1 | capped  88.6 | profit/case    -4.4 | accept 0.09 | default 0.108 | loss_rate 0.054 | decline 0.29 | leave 0.62
+   C kit, no loss limit   score  87.1 | capped  88.6 | profit/case    -4.4 | accept 0.09 | default 0.108 | loss_rate 0.054 | decline 0.29 | leave 0.62
+   C easy                 score  87.1 | capped  88.6 | profit/case    -3.8 | accept 0.08 | default 0.105 | loss_rate 0.055 | decline 0.29 | leave 0.63
+   C picky                score  86.7 | capped  88.1 | profit/case   -13.7 | accept 0.11 | default 0.121 | loss_rate 0.068 | decline 0.29 | leave 0.60
+history_trust    scale 1.0 accept_scale 0.80
+   decline_all            score  63.0 | capped  68.0 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  66.4 | capped  71.7 | profit/case    56.0 | accept 0.25 | default 0.010 | loss_rate 0.006 | decline 0.09 | leave 0.66
+   C kit                  score  66.3 | capped  71.6 | profit/case    54.2 | accept 0.25 | default 0.012 | loss_rate 0.007 | decline 0.28 | leave 0.47
+   C kit, no loss limit   score  66.3 | capped  71.6 | profit/case    54.2 | accept 0.25 | default 0.012 | loss_rate 0.007 | decline 0.28 | leave 0.47
+   C easy                 score  65.8 | capped  71.0 | profit/case    46.1 | accept 0.23 | default 0.011 | loss_rate 0.007 | decline 0.28 | leave 0.49
+   C picky                score  66.4 | capped  71.7 | profit/case    56.2 | accept 0.26 | default 0.015 | loss_rate 0.009 | decline 0.28 | leave 0.45
+history_trust    scale 1.0 accept_scale 1.00
+   decline_all            score  58.3 | capped  64.1 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  60.6 | capped  66.6 | profit/case    29.8 | accept 0.13 | default 0.011 | loss_rate 0.006 | decline 0.10 | leave 0.76
+   C kit                  score  60.5 | capped  66.6 | profit/case    29.6 | accept 0.14 | default 0.011 | loss_rate 0.007 | decline 0.29 | leave 0.57
+   C kit, no loss limit   score  60.5 | capped  66.6 | profit/case    29.6 | accept 0.14 | default 0.011 | loss_rate 0.007 | decline 0.29 | leave 0.57
+   C easy                 score  60.2 | capped  66.2 | profit/case    24.8 | accept 0.12 | default 0.012 | loss_rate 0.007 | decline 0.29 | leave 0.59
+   C picky                score  60.4 | capped  66.4 | profit/case    27.8 | accept 0.15 | default 0.029 | loss_rate 0.014 | decline 0.29 | leave 0.56
+history_trust    scale 1.0 accept_scale 1.25
+   decline_all            score  54.1 | capped  60.8 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  56.2 | capped  63.2 | profit/case    23.2 | accept 0.10 | default 0.010 | loss_rate 0.007 | decline 0.09 | leave 0.81
+   C kit                  score  56.2 | capped  63.1 | profit/case    22.4 | accept 0.10 | default 0.014 | loss_rate 0.009 | decline 0.27 | leave 0.63
+   C kit, no loss limit   score  56.2 | capped  63.1 | profit/case    22.4 | accept 0.10 | default 0.014 | loss_rate 0.009 | decline 0.27 | leave 0.63
+   C easy                 score  55.6 | capped  62.5 | profit/case    16.6 | accept 0.08 | default 0.012 | loss_rate 0.009 | decline 0.27 | leave 0.65
+   C picky                score  56.6 | capped  63.5 | profit/case    26.8 | accept 0.12 | default 0.017 | loss_rate 0.010 | decline 0.27 | leave 0.61
+history_trust    scale 1.3 accept_scale 0.80
+   decline_all            score  25.7 | capped  33.0 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  32.1 | capped  41.2 | profit/case    69.1 | accept 0.28 | default 0.000 | loss_rate 0.000 | decline 0.09 | leave 0.64
+   C kit                  score  32.1 | capped  41.2 | profit/case    69.6 | accept 0.28 | default 0.000 | loss_rate 0.000 | decline 0.28 | leave 0.44
+   C kit, no loss limit   score  32.1 | capped  41.2 | profit/case    69.6 | accept 0.28 | default 0.000 | loss_rate 0.000 | decline 0.28 | leave 0.44
+   C easy                 score  31.0 | capped  39.8 | profit/case    57.5 | accept 0.25 | default 0.000 | loss_rate 0.000 | decline 0.28 | leave 0.48
+   C picky                score  32.5 | capped  41.7 | profit/case    73.7 | accept 0.29 | default 0.000 | loss_rate 0.000 | decline 0.28 | leave 0.43
+history_trust    scale 1.3 accept_scale 1.00
+   decline_all            score  22.2 | capped  28.8 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  26.0 | capped  33.8 | profit/case    37.6 | accept 0.15 | default 0.000 | loss_rate 0.000 | decline 0.09 | leave 0.76
+   C kit                  score  26.0 | capped  33.8 | profit/case    37.5 | accept 0.15 | default 0.003 | loss_rate 0.001 | decline 0.29 | leave 0.56
+   C kit, no loss limit   score  26.0 | capped  33.8 | profit/case    37.5 | accept 0.15 | default 0.003 | loss_rate 0.001 | decline 0.29 | leave 0.56
+   C easy                 score  25.2 | capped  32.8 | profit/case    29.8 | accept 0.13 | default 0.000 | loss_rate 0.000 | decline 0.29 | leave 0.58
+   C picky                score  26.6 | capped  34.6 | profit/case    43.4 | accept 0.17 | default 0.003 | loss_rate 0.001 | decline 0.29 | leave 0.54
+history_trust    scale 1.3 accept_scale 1.25
+   decline_all            score  17.1 | capped  22.9 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  19.7 | capped  26.3 | profit/case    22.7 | accept 0.10 | default 0.005 | loss_rate 0.003 | decline 0.09 | leave 0.81
+   C kit                  score  19.8 | capped  26.5 | profit/case    23.5 | accept 0.10 | default 0.005 | loss_rate 0.003 | decline 0.27 | leave 0.63
+   C kit, no loss limit   score  19.8 | capped  26.5 | profit/case    23.5 | accept 0.10 | default 0.005 | loss_rate 0.003 | decline 0.27 | leave 0.63
+   C easy                 score  19.2 | capped  25.7 | profit/case    18.4 | accept 0.09 | default 0.006 | loss_rate 0.003 | decline 0.27 | leave 0.64
+   C picky                score  20.4 | capped  27.3 | profit/case    28.8 | accept 0.12 | default 0.004 | loss_rate 0.003 | decline 0.27 | leave 0.61
+mixed_noisy      scale 0.7 accept_scale 0.80
+   decline_all            score  92.0 | capped  92.6 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  90.4 | capped  91.0 | profit/case   -58.5 | accept 0.36 | default 0.146 | loss_rate 0.072 | decline 0.09 | leave 0.55
+   C kit                  score  91.4 | capped  92.0 | profit/case   -22.5 | accept 0.32 | default 0.127 | loss_rate 0.058 | decline 0.23 | leave 0.45
+   C kit, no loss limit   score  91.4 | capped  92.0 | profit/case   -22.5 | accept 0.32 | default 0.127 | loss_rate 0.058 | decline 0.23 | leave 0.45
+   C easy                 score  91.7 | capped  92.3 | profit/case   -11.8 | accept 0.29 | default 0.116 | loss_rate 0.053 | decline 0.23 | leave 0.48
+   C picky                score  90.6 | capped  91.2 | profit/case   -52.9 | accept 0.34 | default 0.151 | loss_rate 0.072 | decline 0.23 | leave 0.43
+mixed_noisy      scale 0.7 accept_scale 1.00
+   decline_all            score  91.9 | capped  92.8 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  91.5 | capped  92.4 | profit/case   -12.2 | accept 0.20 | default 0.129 | loss_rate 0.055 | decline 0.09 | leave 0.70
+   C kit                  score  91.7 | capped  92.6 | profit/case    -6.1 | accept 0.17 | default 0.123 | loss_rate 0.052 | decline 0.22 | leave 0.60
+   C kit, no loss limit   score  91.7 | capped  92.6 | profit/case    -6.1 | accept 0.17 | default 0.123 | loss_rate 0.052 | decline 0.22 | leave 0.60
+   C easy                 score  91.8 | capped  92.8 | profit/case    -1.4 | accept 0.15 | default 0.109 | loss_rate 0.047 | decline 0.22 | leave 0.63
+   C picky                score  91.2 | capped  92.2 | profit/case   -19.8 | accept 0.21 | default 0.143 | loss_rate 0.061 | decline 0.22 | leave 0.57
+mixed_noisy      scale 0.7 accept_scale 1.25
+   decline_all            score  92.2 | capped  93.3 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  91.4 | capped  92.5 | profit/case   -20.7 | accept 0.13 | default 0.123 | loss_rate 0.072 | decline 0.09 | leave 0.79
+   C kit                  score  91.6 | capped  92.7 | profit/case   -14.7 | accept 0.11 | default 0.109 | loss_rate 0.068 | decline 0.22 | leave 0.67
+   C kit, no loss limit   score  91.6 | capped  92.7 | profit/case   -14.7 | accept 0.11 | default 0.109 | loss_rate 0.068 | decline 0.22 | leave 0.67
+   C easy                 score  91.8 | capped  93.0 | profit/case    -9.0 | accept 0.10 | default 0.093 | loss_rate 0.061 | decline 0.22 | leave 0.68
+   C picky                score  91.1 | capped  92.3 | profit/case   -26.9 | accept 0.15 | default 0.134 | loss_rate 0.074 | decline 0.22 | leave 0.62
+mixed_noisy      scale 1.0 accept_scale 0.80
+   decline_all            score  79.9 | capped  83.1 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  80.9 | capped  84.1 | profit/case    23.4 | accept 0.34 | default 0.070 | loss_rate 0.034 | decline 0.09 | leave 0.57
+   C kit                  score  80.8 | capped  84.0 | profit/case    20.1 | accept 0.30 | default 0.071 | loss_rate 0.034 | decline 0.24 | leave 0.46
+   C kit, no loss limit   score  80.8 | capped  84.0 | profit/case    20.1 | accept 0.30 | default 0.071 | loss_rate 0.034 | decline 0.24 | leave 0.46
+   C easy                 score  80.8 | capped  84.0 | profit/case    20.7 | accept 0.28 | default 0.067 | loss_rate 0.032 | decline 0.24 | leave 0.47
+   C picky                score  80.8 | capped  84.0 | profit/case    22.0 | accept 0.32 | default 0.071 | loss_rate 0.034 | decline 0.24 | leave 0.44
+mixed_noisy      scale 1.0 accept_scale 1.00
+   decline_all            score  79.9 | capped  83.5 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  81.1 | capped  84.7 | profit/case    25.7 | accept 0.20 | default 0.053 | loss_rate 0.024 | decline 0.09 | leave 0.71
+   C kit                  score  80.8 | capped  84.4 | profit/case    18.7 | accept 0.17 | default 0.057 | loss_rate 0.026 | decline 0.24 | leave 0.59
+   C kit, no loss limit   score  80.8 | capped  84.4 | profit/case    18.7 | accept 0.17 | default 0.057 | loss_rate 0.026 | decline 0.24 | leave 0.59
+   C easy                 score  80.9 | capped  84.5 | profit/case    21.2 | accept 0.15 | default 0.045 | loss_rate 0.021 | decline 0.24 | leave 0.61
+   C picky                score  81.1 | capped  84.7 | profit/case    25.5 | accept 0.20 | default 0.055 | loss_rate 0.024 | decline 0.24 | leave 0.56
+mixed_noisy      scale 1.0 accept_scale 1.25
+   decline_all            score  76.5 | capped  80.7 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  77.3 | capped  81.5 | profit/case    14.4 | accept 0.12 | default 0.062 | loss_rate 0.027 | decline 0.09 | leave 0.79
+   C kit                  score  77.1 | capped  81.4 | profit/case    11.3 | accept 0.10 | default 0.059 | loss_rate 0.026 | decline 0.22 | leave 0.68
+   C kit, no loss limit   score  77.1 | capped  81.4 | profit/case    11.3 | accept 0.10 | default 0.059 | loss_rate 0.026 | decline 0.22 | leave 0.68
+   C easy                 score  77.1 | capped  81.3 | profit/case    11.0 | accept 0.10 | default 0.052 | loss_rate 0.024 | decline 0.22 | leave 0.68
+   C picky                score  77.2 | capped  81.4 | profit/case    12.2 | accept 0.15 | default 0.075 | loss_rate 0.031 | decline 0.22 | leave 0.63
+mixed_noisy      scale 1.3 accept_scale 0.80
+   decline_all            score  64.5 | capped  71.3 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  67.4 | capped  74.5 | profit/case    53.8 | accept 0.36 | default 0.035 | loss_rate 0.021 | decline 0.10 | leave 0.55
+   C kit                  score  67.1 | capped  74.2 | profit/case    49.1 | accept 0.31 | default 0.031 | loss_rate 0.017 | decline 0.24 | leave 0.45
+   C kit, no loss limit   score  67.1 | capped  74.2 | profit/case    49.1 | accept 0.31 | default 0.031 | loss_rate 0.017 | decline 0.24 | leave 0.45
+   C easy                 score  67.1 | capped  74.1 | profit/case    48.2 | accept 0.28 | default 0.026 | loss_rate 0.015 | decline 0.24 | leave 0.47
+   C picky                score  67.2 | capped  74.3 | profit/case    50.4 | accept 0.33 | default 0.038 | loss_rate 0.020 | decline 0.24 | leave 0.42
+mixed_noisy      scale 1.3 accept_scale 1.00
+   decline_all            score  60.7 | capped  68.5 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  62.1 | capped  70.1 | profit/case    23.7 | accept 0.20 | default 0.039 | loss_rate 0.026 | decline 0.09 | leave 0.70
+   C kit                  score  61.9 | capped  69.8 | profit/case    20.0 | accept 0.18 | default 0.040 | loss_rate 0.025 | decline 0.22 | leave 0.60
+   C kit, no loss limit   score  61.9 | capped  69.8 | profit/case    20.0 | accept 0.18 | default 0.040 | loss_rate 0.025 | decline 0.22 | leave 0.60
+   C easy                 score  61.7 | capped  69.6 | profit/case    16.9 | accept 0.16 | default 0.038 | loss_rate 0.026 | decline 0.22 | leave 0.62
+   C picky                score  62.4 | capped  70.4 | profit/case    28.8 | accept 0.21 | default 0.038 | loss_rate 0.022 | decline 0.22 | leave 0.57
+mixed_noisy      scale 1.3 accept_scale 1.25
+   decline_all            score  56.0 | capped  64.6 | profit/case     0.0 | accept 0.00 | default nan | loss_rate 0.000 | decline 1.00 | leave 0.00
+   B tau=.05              score  57.6 | capped  66.4 | profit/case    21.1 | accept 0.11 | default 0.031 | loss_rate 0.016 | decline 0.09 | leave 0.80
+   C kit                  score  57.2 | capped  66.0 | profit/case    16.1 | accept 0.10 | default 0.034 | loss_rate 0.018 | decline 0.23 | leave 0.67
+   C kit, no loss limit   score  57.2 | capped  66.0 | profit/case    16.1 | accept 0.10 | default 0.034 | loss_rate 0.018 | decline 0.23 | leave 0.67
+   C easy                 score  57.4 | capped  66.1 | profit/case    17.5 | accept 0.09 | default 0.022 | loss_rate 0.010 | decline 0.23 | leave 0.68
+   C picky                score  57.7 | capped  66.5 | profit/case    22.4 | accept 0.15 | default 0.041 | loss_rate 0.020 | decline 0.23 | leave 0.63
+
+SUMMARY over 27 held-out worlds (n=2000 each)
+policy                 mean score  mean gain worst gain loss mean  loss max   accept
+decline_all                 71.1       +0.0       +0.0     0.000     0.000     0.00
+B tau=.05                   72.7       +1.5       -1.6     0.023     0.072     0.19
+C kit                       72.6       +1.5       -0.6     0.024     0.068     0.18
+C kit, no loss limit        72.6       +1.5       -0.6     0.024     0.068     0.18
+C easy                      72.4       +1.3       -0.4     0.021     0.061     0.16
+C picky                     72.6       +1.5       -1.4     0.030     0.082     0.21
+
+loss = realised  0.5 x (accepted offers not repaid) / amount lent.  Portfolio limit: 0.04.
