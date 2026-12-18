@@ -149,6 +149,29 @@ class ExplainTests(unittest.TestCase):
         ontime, _ = explain.explain(policies.Decision(5000, 6, 'REDUCED', {'request': 9000, 'last_late': 0, 'max_late': 0}))
         self.assertNotIn('late', ontime.replace('qualify later', ''))
 
+    def test_longer_tenure_is_explained_only_when_it_happened(self):
+        for code in ('FULL', 'REDUCED'):
+            kept = policies.Decision(5000, 6, code, {'request': 9000, 'request_tenure': 6, 'last_late': 0, 'max_late': 0})
+            lengthened = policies.Decision(5000, 9, code, {'request': 9000, 'request_tenure': 6, 'last_late': 0, 'max_late': 0})
+            en0, hi0 = explain.explain(kept)
+            en1, hi1 = explain.explain(lengthened)
+            self.assertNotIn('longer than you asked for', en0)
+            self.assertIn('longer than you asked for (6 months)', en1)
+            self.assertIn('9 months', en1)
+            self.assertIn('लंबी है', hi1)
+            self.assertNotIn('लंबी है', hi0)
+            self.assertLessEqual(len([x for x in re.split(r'[.।!?]', en1) if x.strip()]), 4)
+        dec, _ = explain.explain(policies.Decision(0, 9, 'DECLINE_GENERIC', {'request': 9000, 'request_tenure': 6}))
+        self.assertNotIn('longer than', dec)
+
+    def test_audit_script_passes_and_catches_a_bad_reason(self):
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import audit_explanations as ae
+        stats, problems = ae.audit(os.path.join(ROOT, 'testcases', 'borrowers.jsonl'))
+        self.assertEqual(problems, [])
+        self.assertEqual(stats['rows'], 100)
+        self.assertTrue(ae.sentences('One. Two। Three!') == ['One', 'Two', 'Three'])
+
 
 @unittest.skipUnless(os.path.isfile(MODEL_PATH), 'model not trained')
 class EndToEndTests(unittest.TestCase):

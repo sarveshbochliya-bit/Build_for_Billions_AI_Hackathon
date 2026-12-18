@@ -35,6 +35,7 @@ def explain(decision):
     offer, req, ten = inr(d.offer), inr(f.get('request', d.offer)), d.tenure
     days = max(f.get('last_late', 0), f.get('max_late', 0))
 
+    longer = d.offer > 0 and ten > f.get('request_tenure', ten)      # tenure was lengthened to keep instalments easier
     if code in ('FULL', 'LADDER_FULL'):
         en = ('You can have the full Rs %s you asked for, to be repaid over %d months. '
               'Repaying on time can help you get a higher limit in future.') % (offer, ten)
@@ -84,4 +85,7 @@ def explain(decision):
               'smaller amount can help you qualify later.')
         hi = ('अभी हम इस माँग पर लोन नहीं दे सकते। अपने लोन समय पर चुकाने और कम राशि माँगने से आगे पात्र बनने में '
               'मदद मिल सकती है।')
+    if longer and code in ('FULL', 'LADDER_FULL', 'REDUCED', 'LADDER_REDUCED'):
+        en += ' The repayment period is longer than you asked for (%d months) so each instalment stays smaller.' % f['request_tenure']
+        hi += (' चुकाने की अवधि आपके माँगे %d महीनों से लंबी है, ताकि हर किस्त छोटी रहे।') % f['request_tenure']
     return en, hi
