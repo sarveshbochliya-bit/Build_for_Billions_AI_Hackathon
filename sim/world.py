@@ -143,7 +143,7 @@ def _build_history(rng, archetype, income):
 
 
 # ------------------------------------------------------------------------------------------ profile and request
-def _draw_income(rng, low_income):
+def _draw_income(rng, low_income, income_mult=1.0):
     """Tier and monthly income (rupees), drawn first because loan sizes are kept in proportion to income."""
     tier = _wchoice(rng, [1, 2, 3, 4], TIER_WEIGHTS)
     if low_income:
@@ -151,6 +151,8 @@ def _draw_income(rng, low_income):
     else:
         income = TIER_INCOME[tier] * _lognormal(rng, 0.45)
         income = int(min(120000, max(5000, round(income / 1000.0) * 1000)))
+    if income_mult != 1.0:                    # used by the fairness audit to build a coherent group income gap
+        income = max(1000, int(round(income * income_mult / 1000.0)) * 1000)
     return tier, int(income)
 
 
@@ -232,10 +234,10 @@ def _accepts_from(rng, archetype, request, last_amount, accept_scale=1.0):
 
 
 # ------------------------------------------------------------------------------------------------ public API
-def generate_case(rng, archetype, family, scale=1.0, accept_scale=1.0):
+def generate_case(rng, archetype, family, scale=1.0, accept_scale=1.0, income_mult=1.0):
     """One synthetic borrower. Returns (case, meta); case follows the official schema (with truth), meta holds
     the archetype/family labels, which are never written into the submission file."""
-    tier, income = _draw_income(rng, archetype == 'low_income')
+    tier, income = _draw_income(rng, archetype == 'low_income', income_mult)
     history = _build_history(rng, archetype, income)
     profile = _build_profile(rng, history, tier, income)
     last_amount = closed_loans(history)[-1]['amount']
