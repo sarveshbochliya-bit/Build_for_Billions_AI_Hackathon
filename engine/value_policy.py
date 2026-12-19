@@ -8,7 +8,7 @@ For an offer x on a request of size `req`:
     expected lent    = p_accept * x
     expected loss    = p_accept * x * 0.50 * (1 - S)
 We choose the x (or 0 = decline) that maximises   profit - lam * loss.
-lam >= 0 is a price on risk. It is raised just enough that  sum(expected loss) / sum(expected lent) <= 4% over the
+lam >= 0 is a price on risk. It is raised just enough that  sum(expected loss) / sum(expected lent) <= TARGET_LOSS (2%) over the
 batch being decided (the portfolio constraint). No truth is ever read.
 
 Why this is a "value-based policy" and not a contextual bandit: a bandit LEARNS which action is best from logged
@@ -26,6 +26,7 @@ PRIORS = {                       # (a, b) of a Beta distribution for accepts_fro
     'easy': (1.1, 1.65),         # borrowers take small offers (mean 0.40)
     'picky': (1.86, 0.33),       # borrowers want almost all of what they asked for (mean 0.85)
 }
+TARGET_LOSS = 0.02    # portfolio expected-loss limit. Chosen over 4% after the Phase 6 noise tests (report/robustness/)
 LAMBDA_GRID = [0.0, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 8.0, 12.0, 20.0, 50.0]
 FRACTIONS = [round(0.25 + 0.05 * k, 2) for k in range(16)]          # 0.25 ... 1.00 of the request (includes 50/70/85/100%)
 
@@ -108,7 +109,7 @@ def _best(rows, lam):
     return best
 
 
-def solve_lambda(tables, target=0.04):
+def solve_lambda(tables, target=TARGET_LOSS):
     """Smallest lam on LAMBDA_GRID whose chosen offers keep expected loss / expected lent <= target for the batch."""
     for lam in LAMBDA_GRID:
         lent = loss = 0.0
@@ -122,8 +123,8 @@ def solve_lambda(tables, target=0.04):
     return LAMBDA_GRID[-1]
 
 
-def decide_batch(model, cases, prior='kit', target_loss=0.04, min_offer=1000, lam=None):
-    """Decisions for a whole batch (list aligned with `cases`). lam=None solves it from the 4% portfolio limit."""
+def decide_batch(model, cases, prior='kit', target_loss=TARGET_LOSS, min_offer=1000, lam=None):
+    """Decisions for a whole batch (list aligned with `cases`). lam=None solves it from the TARGET_LOSS portfolio limit."""
     pr = PRIORS[prior] if isinstance(prior, str) else prior
     tables = [action_table(model, c, pr, min_offer) for c in cases]
     use = solve_lambda(tables, target_loss) if lam is None else lam

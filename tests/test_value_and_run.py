@@ -101,6 +101,12 @@ class PolicyCTests(unittest.TestCase):
         self.assertLessEqual(predicted_loss(0.01), predicted_loss(0.04) + 1e-12)
         self.assertLessEqual(predicted_loss(0.04), 0.04 + 1e-9)
 
+    def test_default_loss_target_is_two_percent(self):
+        import inspect
+        self.assertEqual(vp.TARGET_LOSS, 0.02)
+        self.assertEqual(inspect.signature(vp.decide_batch).parameters['target_loss'].default, 0.02)
+        self.assertEqual(inspect.signature(vp.solve_lambda).parameters['target'].default, 0.02)
+
     def test_lambda_search_terminates_when_target_unreachable(self):
         self.assertEqual(vp.solve_lambda([], 0.04), vp.LAMBDA_GRID[0])
 

@@ -1,6 +1,6 @@
-# Team name · PS-03 The Second Loan
+# Team name (TO FILL) · PS-03 The Second Loan
 
-Team ID: TB-___
+Team ID: TB-___ (TO FILL)
 
 ## How to run
 
@@ -20,7 +20,7 @@ For each returning borrower we decide an offer amount and tenure, and write the 
    the borrower can repay at several confidence levels (`engine/capacity_model.py`, `engine/features.py`).
 2. **Loan-limit policy (the one `run.py` uses).** For each possible offer we estimate the chance the borrower accepts and the
    chance they repay, and choose the offer with the best expected profit. A penalty is tuned per batch so expected loss stays at
-   or under 4% of money lent (`engine/value_policy.py`). Borrowers with an unpaid active loan or a written-off loan are declined.
+   or under 2% of money lent (a target on the model's own estimate, not a guarantee) (`engine/value_policy.py`). Borrowers with an unpaid active loan or a written-off loan are declined.
    A simpler risk-based policy (`engine/policies.py`) is kept for comparison.
 3. **Explanations.** Each reason is built from the decision's own code and numbers, so it cannot contradict the decision. It uses
    no threats or promises (`engine/explain.py`, checked by `scripts/audit_explanations.py`).
