@@ -59,7 +59,7 @@ def main():
         acc = [r[3]['accept_rate'] for r in rows[n]]
         print('%-22s %9.1f %+10.1f %+10.1f %9.3f %9.3f %8.2f' % (n, sum(sc) / len(sc), sum(gain) / len(gain), min(gain),
                                                               sum(loss) / len(loss), max(loss), sum(acc) / len(acc)))
-    print('\nloss = realised  0.5 x (accepted offers not repaid) / amount lent.  Portfolio limit: 0.04.')
+    print('\nloss = realised  0.5 x (accepted offers not repaid) / amount lent.  Portfolio limit: %.2f.' % value_policy.TARGET_LOSS)
     if not a.detail:
         print('(use --detail for every world)')
 
